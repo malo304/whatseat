@@ -17,7 +17,7 @@
     {id:'sesame',label:'Sésame',terms:['sesame','graines de sesame','huile de sesame','tahini','tahin']},
     {id:'sulfites',label:'Sulfites',terms:['sulfite','sulfites','dioxyde de soufre','e220','e221','e222','e223','e224','e225','e226','e227','e228']},
     {id:'lupin',label:'Lupin',terms:['lupin','farine de lupin']},
-    {id:'mollusques',label:'Mollusques',terms:['mollusque','mollusques','moule','moules','huitre','huitres','calamar','calamars','seiche','seiches','poulpe','escargot','coquille saint jacques','palourde','palourdes','bigorneau']},
+    {id:'mollusques',label:'Mollusques',terms:['mollusque','mollusques','moules','huitre','huitres','calamar','calamars','seiche','seiches','poulpe','escargot','coquille saint jacques','palourde','palourdes','bigorneau']},
     {id:'champignons',label:'Champignons',terms:['champignon','champignons','champignon de paris','pleurote','pleurotes','shiitake','shitake','cepe','cepes','girolle','girolles','morille','morilles','chanterelle','chanterelles','portobello','enoki','bolet','bolets','truffe','truffes']}
   ];
   const DEFAULTS = {selected:[],custom:[],mode:'signal'};
@@ -39,6 +39,10 @@
     for(const def of definitions){
       if(!settingsData().selected.includes(def.id))continue;
       let hit=def.terms.some(term=>containsTerm(text,term));
+      if(def.id==='mollusques'){
+        const seafoodText=text.replace(/\bmoules? (a|de|en|rond|ronds|carre|carres|silicone|souple|souples)\b/g,'');
+        hit=def.terms.some(term=>containsTerm(seafoodText,term));
+      }
       if(def.id==='lait'){
         const dairyText=text.replace(/\b(lait de coco|lait d amande|lait de soja|lait d avoine|lait de riz|lait de noisette)\b/g,'');
         hit=def.terms.some(term=>containsTerm(dairyText,term));
