@@ -150,3 +150,5 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});r
 (async()=>{try{const cached=normalizeCatalogue(await catalogGet());state.remote=cached;await catalogPut(cached);if(cached.length)render()}catch(e){state.remote=[]}await sync(true)})();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-step-timer]');if(!b||!current)return;const i=Number(b.dataset.stepTimer);const st=(current.steps||[])[i];const m=st&&durationStep(st.text);if(m&&window.whatseatTimers){window.whatseatTimers.start(m,current,i+1);b.textContent='⏱ Minuteur lancé';setTimeout(()=>{b.textContent='⏱ Lancer '+m+' min'},2500)}});
+
+(async()=>{try{const k=(await caches.keys()).filter(x=>/^whatseat-v\d+-static/.test(x)).sort().pop();const m=k&&k.match(/^whatseat-v(\d)(\d)(\d+)-/);const el=document.getElementById('appVersion');if(m&&el)el.textContent='Version V'+m[1]+'.'+m[2]+'.'+m[3]}catch{}})();
